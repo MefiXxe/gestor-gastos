@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Gastos</title> 
+
+    <link rel="stylesheet" href="style.css">   
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+    <header>
+        <h1>Gestor de gastos personales</h1>
+        <p>Registrar ingresos y gastos para conocer el saldo disponible</p>
+    </header>
+
+    <main>
+
+        <section id="resumenFinanciero">
+            <h2>Resumen financiero</h2>
+
+            <d1>
+                <dt>Ingresos:</dt>
+                <dd id="totalIngresos">0.00</dd>
+
+                <dt>Gastos:</dt>
+                <dd id="totalGastos">0.00</dd>
+
+                <dt>Saldo disponible:</dt>
+                <dd id="saldoDisponible">0.00</dd>
+            </d1>
+        </section>
+
+        <section id="registroFinanciero">
+            <h2>Nuevo registro</h2>
+
+            <form id="formularioMovimiento">
+                <p>
+                    <label for="descripcion">Descripción:</label>
+                    <input type="text" id="descripcion" name="descripcion" required>
+                </p>
+
+                <p>
+                    <label for="monto">Monto:</label>
+                    <input type="number" id="monto" name="monto" step="0.01" required>
+                </p>
+
+                <p>
+                    <label for="tipo">Tipo de movimiento:</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Seleccione</option>
+                        <option value="ingreso">Ingreso</option>
+                        <option value="gasto">Gasto</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="categoria" name="categoria">Categoría:</label>
+                    <select id="categoria" name="categoria" required>  
+                        <option value="">Seleccione</option>
+                        <option value="comida">Comida</option>
+                        <option value="gasolina">Gasolina</option>
+                        <option value="entretenimiento">Entretenimiento</option>
+                        <option value="salud">Salud</option>
+                        <option value="universidad">Universidad</option>
+                        <option value="otros">Otros</option>
+                </p>
+
+                <p>
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </p>
+
+                <button type="submit">Agregar</button>
+            </form>
+
+        </section>
+
+        <section id="historialMovimientos">
+            <h2>Historial de movimientos</h2>
+
+            <table aria-label="titulo-historial">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Descripción</th>
+                        <th>Tipo</th>
+                        <th>Categoría</th>
+                        <th>Monto</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaMovimientos"></tbody>
+
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Gestor de gastos personales- Desarrollado por Edinson Patiño</p>
+    </footer>
+
+</body>
